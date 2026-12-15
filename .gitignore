@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and trained models (kept local, folders stay via .gitkeep)
+data/raw/*
+data/processed/*
+models/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
+# Shared trained model, so the web app works after cloning (commit only when the model changes)
+!models/best_model.joblib
+
+# Secrets / editor / OS
+.env
+kaggle.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@layer components {
+  .pill-input {
+    @apply w-full rounded-full border border-gray-200 bg-gray-50
+           px-4 py-2.5 text-sm text-gray-800
+           md:px-5 md:py-3 md:text-base
+           xl:px-6 xl:py-4 xl:text-lg
+           focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent
+           placeholder-gray-400 transition;
+  }
+  .pill-select {
+    @apply w-full rounded-full border border-gray-200 bg-gray-50
+           px-4 py-2.5 text-sm text-gray-800
+           md:px-5 md:py-3 md:text-base
+           xl:px-6 xl:py-4 xl:text-lg
+           focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent
+           appearance-none transition cursor-pointer;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 1rem;
+  }
+  @media (min-width: 768px) {
+    .pill-select {
+      padding-right: 2.75rem;
+      background-position: right 1.1rem center;
+      background-size: 1.1rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .pill-select {
+      padding-right: 3.25rem;
+      background-position: right 1.3rem center;
+      background-size: 1.3rem;
+    }
+  }
+  .pill-select:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.35s ease both;
+}

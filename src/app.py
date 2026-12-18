@@ -10,8 +10,11 @@ Interactive docs: http://127.0.0.1:8000/docs
 from contextlib import asynccontextmanager
 from typing import Any
 
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, field_validator
 
 from src.predict import defaults_for, load_bundle, predict
@@ -174,3 +177,13 @@ def predict_price(car: CarInput):
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return result
+
+
+# ---------------------------------------------------------------------------
+# Serve built React frontend (Option A: single-origin)
+# Must be mounted last so API routes take precedence.
+# ---------------------------------------------------------------------------
+
+_DIST = Path(__file__).parent.parent / "frontend" / "dist"
+if _DIST.is_dir():
+    app.mount("/", StaticFiles(directory=_DIST, html=True), name="static")

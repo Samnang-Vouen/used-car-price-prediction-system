@@ -1,4 +1,7 @@
-const BASE = '/api'
+// In dev Vite proxies /api → http://127.0.0.1:8000 (vite.config.js).
+// In production the built files are served by FastAPI itself, so the
+// API endpoints live on the same origin with no prefix needed.
+const BASE = import.meta.env.DEV ? '/api' : ''
 
 export async function fetchOptions() {
   const res = await fetch(`${BASE}/options`)

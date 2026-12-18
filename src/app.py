@@ -111,8 +111,8 @@ class DefaultsResponse(BaseModel):
 # Endpoints
 # ---------------------------------------------------------------------------
 
-@app.get("/", summary="Health check")
-def root():
+@app.get("/health", summary="Health check")
+def health():
     """Returns the model name and test metrics so you can confirm the service is up."""
     return {
         "status": "ok",

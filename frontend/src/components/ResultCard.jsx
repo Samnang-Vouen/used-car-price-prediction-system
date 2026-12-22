@@ -1,10 +1,11 @@
-const INR = new Intl.NumberFormat('en-IN', {
+const INR_TO_USD = 83
+const USD = new Intl.NumberFormat('en-US', {
   style: 'currency',
-  currency: 'INR',
+  currency: 'USD',
   maximumFractionDigits: 0,
 })
 
-function fmt(n) { return INR.format(n) }
+function fmt(n) { return USD.format(Math.round(n / INR_TO_USD)) }
 
 function EffectBar({ pct }) {
   const positive = pct >= 0
@@ -88,7 +89,7 @@ export default function ResultCard({ result }) {
           ))}
         </div>
         <p className="mt-3 md:mt-4 text-xs text-gray-400">
-          % vs an average car (~{fmt(585000)}). Dark = pricier · Light = cheaper.
+          % vs an average car (~{fmt(585000)}). Dark = pricier · Light = cheaper. (1 USD ≈ ₹83)
         </p>
       </div>
     </div>

@@ -36,7 +36,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Used Car Price Prediction API",
     description=(
-        "Predicts the selling price of an Indian used car (INR) from 11 inputs, "
+        "Predicts the selling price of an Indian used car (USD) from 11 inputs, "
         "with a 90% price range and SHAP-based explanation of the main factors."
     ),
     version="1.0.0",
@@ -164,10 +164,10 @@ def predict_price(car: CarInput):
     """
     Predict the selling price of a used car.
 
-    - **price** — point estimate in INR
+    - **price** — point estimate in INR (displayed as USD at ₹83/$ on the frontend)
     - **range** — 90% prediction interval [low, high]
     - **factors** — top SHAP drivers, sorted by absolute impact; `effect_pct` is relative
-      to an average car (~585,000 INR); negative means cheaper, positive means more expensive
+      to an average car (~585,000 INR / ~$7,000 USD); negative means cheaper, positive means more expensive
     - **warnings** — show these to the user (unseen brand/model, value outside training range)
 
     Returns HTTP 400 for invalid input (missing field, bad category, non-numeric value).

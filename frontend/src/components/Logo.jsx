@@ -32,7 +32,7 @@ export default function Logo({ className = '' }) {
       <rect x="6" y="32" width="4" height="6" rx="2" fill="#d1d5db" />
       {/* Price badge */}
       <circle cx="50" cy="13" r="9" fill="#9ca3af" />
-      <text x="50" y="17" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#f9fafb">₹</text>
+      <text x="50" y="17" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#f9fafb">$</text>
     </svg>
   )
 }
